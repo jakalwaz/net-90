@@ -1,0 +1,11 @@
+{
+  "name": "net-90",
+  "version": "1.0.0",
+  "private": true,
+  "description": "A desk game about reading brand-deal contracts before you sign them.",
+  "type": "module",
+  "scripts": {
+    "start": "node serve.js",
+    "test": "node --test"
+  }
+}
