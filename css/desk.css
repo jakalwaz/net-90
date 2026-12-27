@@ -1,0 +1,138 @@
+.desk { flex: 1; display: flex; flex-direction: column; width: 100%; max-width: 1440px; margin: 0 auto; }
+.papers { flex: 1; display: grid; grid-template-columns: 286px minmax(270px, 340px) minmax(390px, 460px) minmax(218px, 250px); justify-content: center; align-items: start; gap: 18px; padding: 20px 18px 10px; }
+.papers.thud { animation: thud .22s .05s; }
+@keyframes thud { 30% { transform: translateY(5px); } 60% { transform: translateY(-2px); } }
+
+.paper {
+  --dx: 0px; --dy: 0px; --tilt: 0deg;
+  position: relative; background: var(--bond); box-shadow: var(--lift); padding: 20px;
+  transform: translate(var(--dx), var(--dy)) rotate(var(--tilt));
+}
+.paper h2 { font-size: 20px; line-height: 1.2; font-weight: 800; margin-bottom: 10px; outline: 0; }
+.paper.email { --tilt: -.7deg; font-size: 17px; }
+.paper.dm { --tilt: -.7deg; background: #e9eef6; border-radius: 22px; }
+.paper.profile { --tilt: 1deg; background: var(--carbon-pink); }
+.paper.brief { --tilt: -.8deg; background: var(--carbon-blue); }
+.stack { display: grid; gap: 20px; }
+
+/* Lines you can flag */
+.line { display: block; width: 100%; border: 0; background: none; padding: 6px 8px; margin: 0 -8px; width: calc(100% + 16px); text-align: left; border-radius: 2px; min-height: 36px; user-select: none; }
+.line:hover { background: rgb(28 35 80 / .07); }
+.line[aria-pressed='true'] { box-shadow: inset 5px 0 0 var(--red); padding-left: 14px; }
+.line[aria-pressed='true'] > span { background: var(--highlighter); box-decoration-break: clone; -webkit-box-decoration-break: clone; padding: 2px 3px; }
+.from { border-bottom: 1px solid rgb(28 35 80 / .25); margin-bottom: 8px; padding-bottom: 4px; font-size: 15px; }
+.from .line { font-weight: 600; overflow-wrap: anywhere; }
+.dm .lines { display: grid; gap: 6px; }
+.dm .lines .line { background: #fff; border-radius: 4px 16px 16px; margin: 0; width: 100%; padding: 9px 12px; }
+.dm .lines .line[aria-pressed='true'] { padding-left: 16px; }
+
+.contract { font-family: var(--legal); font-size: 19px; line-height: 1.36; padding: 26px 30px 22px; }
+.contract h2 { font-size: 27px; text-align: center; margin-bottom: 2px; font-weight: 700; }
+.party { text-align: center; font-style: italic; font-size: 15px; margin-bottom: 12px; }
+.contract ol { counter-reset: n; }
+.contract li { counter-increment: n; display: grid; grid-template-columns: 26px 1fr; }
+.contract li::before { content: counter(n) '.'; padding-top: 6px; }
+.sign { margin-top: 44px; border-top: 1px solid var(--ink); width: 60%; font-size: 13px; padding-top: 3px; }
+.contract .mark { right: 14px; bottom: 26px; }
+
+.legalpad {
+  background: linear-gradient(90deg, transparent 27px, #e2626a 27px, #e2626a 28px, transparent 28px), var(--canary);
+  border-top: 14px solid #8a2f33;
+}
+.paper.legalpad { padding: 10px 12px 14px 38px; font-size: 13.5px; line-height: 1.3; }
+.legalpad h2 { font: 400 27px/1 var(--hand); }
+.legalpad li + li { margin-top: 6px; }
+.legalpad h3 { font-size: 13.5px; margin: 9px 0 5px; color: var(--stamp-ink); text-decoration: underline; text-underline-offset: 3px; }
+.legalpad h3.decline { color: #a5161d; }
+.legalpad li.new b { background: #fff; box-shadow: 0 0 0 3px #fff; }
+.profile .site { margin-top: 10px; }
+.profile .site span { display: block; }
+.profile .site b { font-size: 15px; overflow-wrap: anywhere; }
+
+.tabs { display: none; }
+
+/* Stamp rack */
+.rack { display: flex; align-items: flex-end; justify-content: center; gap: 28px; padding: 0 24px 16px; position: sticky; bottom: 0; }
+.hint { color: #fff; width: 300px; padding-bottom: 10px; font-size: 15px; }
+.hint b { display: block; font-size: 17px; }
+.nudge { animation: nudge .3s; }
+@keyframes nudge { 25% { transform: translateX(-7px); } 60% { transform: translateX(6px); } }
+.stamps { display: flex; gap: 22px; }
+.stamp {
+  --dx: 0px; --dy: 0px;
+  position: relative; width: 168px; height: 104px; padding: 0; border: 0; background: none; touch-action: manipulation;
+  transform: translate(var(--dx), var(--dy)); transition: transform .12s;
+}
+.stamp i { position: absolute; left: 50%; top: 0; width: 46px; height: 60px; margin-left: -23px; border-radius: 23px 23px 6px 6px; background: linear-gradient(90deg, #8d5426, #d79a5c 35%, #b87436 65%, #7c4720); }
+.stamp span {
+  position: absolute; inset: 46px 0 0; display: grid; place-items: center; color: #fff; background: var(--stamp-ink);
+  font-weight: 800; font-size: 22px; font-stretch: 88%; border-radius: 4px; border-top: 9px solid #b87436; box-shadow: 0 5px 0 #0b3a34, var(--lift);
+}
+.stamp kbd { position: absolute; right: 8px; bottom: 5px; font: 600 13px var(--ui); color: #fff; opacity: .85; }
+.stamp:hover { transform: translate(var(--dx), calc(var(--dy) - 6px)); }
+.stamp.lifted { transition: none; cursor: grabbing; }
+.stamp:active span { box-shadow: 0 1px 0 #0b3a34; }
+.stamp[aria-disabled='true'] span { background: #5d6f8f; }
+
+@media (min-width: 900px) {
+  .rack { margin-left: 304px; pointer-events: none; }
+  .rack > .stamps { pointer-events: auto; }
+  .paper { cursor: grab; touch-action: none; }
+  .paper.lifted { cursor: grabbing; box-shadow: 0 2px 2px rgb(6 40 35 / .3), 0 22px 36px rgb(6 40 35 / .42); }
+}
+
+/* Four papers need about 1260px. Below that, the profile and brief sit under the email. */
+@media (min-width: 900px) and (max-width: 1259px) {
+  .papers { grid-template-columns: minmax(200px, 250px) minmax(0, 1fr) minmax(0, 1.4fr); grid-template-rows: auto 1fr; gap: 14px; }
+  .papers > .legalpad, .papers > .contract { grid-row: 1 / span 2; }
+  .papers > .stack { grid-column: 2; grid-row: 2; }
+  .contract { padding: 22px 24px 20px; font-size: 18px; }
+  .rack { margin-left: 274px; gap: 16px; padding: 0 16px 14px; }
+  .hint { flex: 1; width: auto; min-width: 0; padding: 8px 12px; background: #0f4a44; border-radius: 4px; font-size: 14px; }
+  .stamps { gap: 12px; }
+  .stamp { width: 132px; }
+}
+
+/* The brand's answer */
+.slip {
+  position: fixed; z-index: 1000; background: var(--bond); box-shadow: 0 3px 4px rgb(6 40 35 / .35), 0 26px 50px rgb(6 40 35 / .5);
+  left: max(28px, calc(50vw - 640px)); top: 104px; width: 560px; padding: 28px 32px; animation: slide .22s ease-out;
+}
+@keyframes slide { from { transform: translateY(40px); opacity: 0; } }
+.slip h2 { font-size: 34px; line-height: 1.1; font-weight: 850; font-stretch: 88%; margin-bottom: 14px; }
+.slip blockquote { background: var(--carbon-blue); padding: 12px 16px; font-size: 19px; margin-bottom: 14px; }
+.slip cite { display: block; font-style: normal; font-size: 14px; margin-top: 4px; }
+.slip .fixes li { border-left: 5px solid var(--blue); padding-left: 12px; margin-bottom: 12px; }
+.slip .fixes b { display: block; }
+.slip-foot { display: flex; align-items: center; justify-content: flex-end; gap: 20px; margin-top: 18px; }
+.pay { margin-right: auto; font-weight: 850; font-size: 30px; color: var(--green); line-height: 1.1; }
+.pay span { font-size: 15px; font-weight: 400; color: var(--ink); }
+.pay.owed { color: var(--red); }
+
+@media (max-width: 899px) {
+  .desk { min-height: 0; }
+  .tabs { display: flex; padding: 12px 10px 0; gap: 4px; position: relative; z-index: 2; }
+  .tabs button { flex: 1; border: 0; min-height: 44px; padding: 0 2px; font-size: 14px; font-weight: 600; background: #bcd3cb; border-radius: 7px 7px 0 0; }
+  .tabs button[aria-pressed='true'] { background: var(--bond); font-weight: 800; }
+  .papers, .stack { display: block; padding: 0; }
+  .papers { padding: 0 10px 14px; }
+  .paper, .paper.email, .paper.dm, .paper.profile, .paper.brief { --tilt: 0deg; display: none; border-radius: 0; }
+  .paper.legalpad { padding: 16px 18px 18px 40px; font-size: 15.5px; line-height: 1.38; }
+  .desk[data-show='email'] [data-doc='email'], .desk[data-show='contract'] [data-doc='contract'], .desk[data-show='brief'] [data-doc='brief'],
+  .desk[data-show='profile'] [data-doc='profile'], .desk[data-show='rules'] [data-doc='rules'] { display: block; }
+  .line { min-height: 44px; }
+  .contract { padding: 20px 20px 18px; font-size: 18px; }
+  .contract li::before { padding-top: 10px; }
+  .legalpad h3 { font-size: 15.5px; }
+  .rack { flex-direction: column; align-items: stretch; gap: 8px; padding: 10px 10px calc(10px + env(safe-area-inset-bottom)); background: #0f4a44; z-index: 5; }
+  .hint { width: auto; padding: 0; font-size: 14px; }
+  .hint b { display: inline; font-size: 14px; }
+  .stamps { gap: 8px; }
+  .stamp { flex: 1; height: 70px; }
+  .stamp i { height: 34px; width: 34px; margin-left: -17px; }
+  .stamp span { inset: 18px 0 4px; font-size: 18px; }
+  .stamp kbd { display: none; }
+  .slip { left: 10px; right: 10px; width: auto; top: auto; bottom: 10px; padding: 20px; max-height: 76dvh; overflow: auto; }
+  .slip h2 { font-size: 28px; }
+  .slip blockquote { font-size: 17px; }
+}

@@ -1,0 +1,90 @@
+/* Title */
+.title-screen { flex: 1; display: grid; grid-template-columns: minmax(0, 560px) minmax(0, 440px); gap: 64px; place-content: center; align-items: center; padding: 32px; }
+.title-sheet { position: relative; transform: rotate(-2.2deg); padding: 40px 48px 120px; font: 21px/1.45 var(--legal); }
+.title-sheet h1 { font: 900 128px/.9 var(--ui); font-stretch: 72%; letter-spacing: -.02em; margin: 6px 0 26px -5px; }
+.title-sheet ol { counter-reset: n; display: grid; gap: 10px; }
+.title-sheet li { counter-increment: n; display: block; padding-left: 28px; text-indent: -28px; }
+.title-sheet li::before { content: counter(n) '.'; display: inline-block; width: 28px; text-indent: 0; }
+.agreement { font-style: italic; }
+mark { background: var(--highlighter); color: inherit; box-decoration-break: clone; -webkit-box-decoration-break: clone; padding: 1px 3px; }
+.title-sheet .mark { right: 28px; bottom: 30px; font-size: 60px; animation-duration: .2s; animation-delay: .5s; animation-fill-mode: backwards; }
+.pitch { color: #fff; }
+.lead { font-size: 28px; line-height: 1.28; font-weight: 600; }
+.actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin: 28px 0; }
+.pitch .go:not(.quiet) { background: var(--highlighter); color: var(--ink); }
+.fine { font-size: 14px; }
+
+/* Morning */
+.morning { width: 100%; max-width: 1080px; margin: 0 auto; padding: 36px 32px; display: grid; gap: 24px; }
+.morning header { color: #fff; }
+.morning h1 { font-size: 72px; line-height: 1; font-weight: 900; font-stretch: 78%; }
+.morning header p { font-size: 20px; margin-top: 8px; }
+.spread { display: grid; grid-template-columns: minmax(0, 560px); gap: 28px; align-items: start; }
+.has-mail .spread { grid-template-columns: minmax(0, 1fr) minmax(0, 440px); }
+.sheet.legalpad { padding: 22px 28px 28px 48px; background: linear-gradient(90deg, transparent 35px, #e2626a 35px, #e2626a 36px, transparent 36px), var(--canary); }
+.sheet.legalpad h2 { font-size: 34px; margin-bottom: 14px; }
+.sheet.legalpad li { font-size: 17px; }
+.sheet.legalpad li b { display: block; font-size: 19px; }
+.sheet.legalpad li + li { margin-top: 14px; }
+.sheet.legalpad .go { margin-top: 24px; }
+.do { display: block; font-weight: 700; color: var(--blue); }
+.do.decline { color: #a5161d; }
+.mail { display: grid; gap: 18px; color: #fff; }
+.mail h2 { font-size: 20px; }
+.letter { color: var(--ink); padding: 22px 26px; }
+.letter:nth-of-type(odd) { transform: rotate(-.6deg); }
+.letter h3 { font-size: 24px; line-height: 1.15; font-weight: 850; margin-bottom: 6px; }
+.bus { display: block; width: 100%; max-width: 400px; margin: 0 auto 16px; font-family: var(--ui); animation: drive .7s cubic-bezier(.2, .7, .3, 1); }
+@keyframes drive { from { transform: translateX(-60px); opacity: 0; } }
+.signed { margin-top: 10px; font-size: 15px; }
+.signed q, .clause q { font-family: var(--legal); font-size: 17px; background: var(--highlighter); box-decoration-break: clone; -webkit-box-decoration-break: clone; padding: 1px 3px; }
+.effects { margin-top: 10px; font-weight: 800; color: #a5161d; }
+
+/* Night */
+.night { flex: 1; display: grid; place-content: center; padding: 28px 16px; }
+.receipt { width: min(430px, calc(100vw - 32px)); padding: 32px; display: grid; gap: 14px;
+  clip-path: polygon(0 0, 100% 0, 100% calc(100% - 10px), 95% 100%, 90% calc(100% - 10px), 85% 100%, 80% calc(100% - 10px), 75% 100%, 70% calc(100% - 10px), 65% 100%, 60% calc(100% - 10px), 55% 100%, 50% calc(100% - 10px), 45% 100%, 40% calc(100% - 10px), 35% 100%, 30% calc(100% - 10px), 25% 100%, 20% calc(100% - 10px), 15% 100%, 10% calc(100% - 10px), 5% 100%, 0 calc(100% - 10px)); padding-bottom: 42px; }
+.receipt h1 { font-size: 32px; font-weight: 850; font-stretch: 88%; line-height: 1.1; }
+.receipt table { width: 100%; border-collapse: collapse; }
+.receipt th { text-align: left; font-weight: 400; padding: 6px 0; }
+.receipt td { text-align: right; font-variant-numeric: tabular-nums; }
+.receipt .rent-row { color: #a5161d; }
+.receipt .rent-row > * { font-weight: 800; }
+.receipt .total > * { border-top: 2px solid var(--ink); font-weight: 850; font-size: 22px; padding-top: 10px; }
+.landlord { font: 25px/1.15 var(--hand); color: var(--blue); }
+
+/* Ending */
+.ending { width: 100%; max-width: 1160px; margin: 0 auto; padding: 40px 28px; display: grid; grid-template-columns: minmax(0, 420px) minmax(0, 1fr); gap: 32px; align-items: start; }
+.verdict { position: sticky; top: 28px; padding: 130px 32px 28px; display: grid; gap: 16px; justify-items: start; }
+.verdict .mark { top: 40px; left: 24px; --tilt: -5deg; font-size: 50px; }
+.verdict h1 { font-size: 38px; line-height: 1.08; font-weight: 850; font-stretch: 88%; }
+.verdict dl { width: 100%; }
+.verdict dl div { display: flex; justify-content: space-between; border-top: 1px solid rgb(28 35 80 / .3); padding: 7px 0; }
+.verdict dd { font-weight: 800; }
+.debrief { display: grid; gap: 28px; }
+.missed h2 { font-size: 28px; font-weight: 850; margin-bottom: 6px; }
+.missed li { padding: 16px 0; border-top: 1px solid rgb(28 35 80 / .3); }
+.missed h2 + ul li:first-child { border-top: 0; }
+.missed h3 { font-size: 19px; }
+.missed h3 span { font-weight: 400; font-size: 15px; }
+.clause { margin: 8px 0 4px; }
+.missed .why { max-width: 66ch; }
+.missed summary { cursor: pointer; font-weight: 700; padding: 12px 0; }
+
+@media (max-width: 899px) {
+  .title-screen { grid-template-columns: minmax(0, 1fr); gap: 26px; padding: 22px 18px; align-content: center; }
+  .title-sheet { padding: 22px 24px 98px; font-size: 18px; line-height: 1.35; }
+  .title-sheet h1 { font-size: 88px; margin-bottom: 16px; }
+  .title-sheet .mark { font-size: 42px; bottom: 20px; right: 18px; }
+  .lead { font-size: 21px; }
+  .actions { margin: 18px 0; }
+  .morning { padding: 22px 16px; gap: 16px; }
+  .morning h1 { font-size: 52px; }
+  .morning header p { font-size: 17px; }
+  .spread, .has-mail .spread { grid-template-columns: minmax(0, 1fr); gap: 20px; }
+  .ending { grid-template-columns: minmax(0, 1fr); padding: 20px 14px; }
+  .verdict { position: static; padding: 112px 22px 22px; }
+  .verdict .mark { top: 30px; left: 16px; font-size: 42px; }
+  .verdict h1 { font-size: 31px; }
+  .missed { padding: 22px; }
+}
